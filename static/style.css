@@ -1,0 +1,62 @@
+/* Full-page gradient background with subtle animation */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #667eea, #764ba2, #89f7fe, #66a6ff);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+/* Gradient animation */
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Centered card for login/register */
+.card {
+    border-radius: 20px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Input fields */
+input.form-control {
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 16px;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px;
+    font-size: 16px;
+}
+
+/* Card headings */
+h3 {
+    font-weight: 700;
+    color: #333;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    color: #667eea;
+    font-weight: 600;
+}
+
+a:hover {
+    color: #764ba2;
+}

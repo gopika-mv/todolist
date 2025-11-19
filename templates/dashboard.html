@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ username }}'s Dashboard - ToDo App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3><b>ToDo List</b></h3>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+    </div>
+
+    <div class="card p-3 mb-3">
+        <form method="POST">
+            <div class="input-group">
+                <input type="text" name="content" class="form-control" placeholder="Add a new task..." required>
+                <button class="btn btn-success" type="submit">Add</button>
+            </div>
+        </form>
+    </div>
+
+    {% if tasks %}
+        <ul class="list-group mb-3">
+            {% for task in tasks %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ task.content }}
+                <span>
+                    <a href="{{ url_for('edit', task_id=task.id) }}" class="btn btn-primary btn-sm me-1">Edit</a>
+                    <a href="{{ url_for('delete', task_id=task.id) }}" class="btn btn-danger btn-sm">Delete</a>
+                </span>
+            </li>
+            {% endfor %}
+        </ul>
+        <a href="{{ url_for('clear') }}" class="btn btn-warning">Clear All Tasks</a>
+    {% else %}
+        <p class="text-center">No tasks yet. Add one above!</p>
+    {% endif %}
+</div>
+</body>
+</html>
